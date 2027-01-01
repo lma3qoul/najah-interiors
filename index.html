@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Atelier Design Souss (Démo) | تصميم الديكور والأثاث الراقي بأكادير</title>
+  <meta name="description" id="page-desc" content="نموذج عرض تفاعلي لمعرض تصميم الديكور الداخلي والأثاث الراقي حسب المقاس بأكادير وإنزكان. تصميم TiqaPro Digital Agency." />
+  <meta name="robots" content="noindex, follow" />
+
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --walnut: #2c241e;
+      --copper: #b48a5a;
+      --copper-dark: #946e42;
+      --text: #1f1a17;
+      --muted: #6b5e55;
+      --border: #e8e1d7;
+      --whatsapp: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    .demo-strip { background: #fef3c7; color: #92400e; text-align: center; padding: 7px 12px; font-size: 0.82rem; font-weight: 700; border-bottom: 1px solid #fde68a; }
+
+    header { background: rgba(250, 248, 245, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-wrap { max-width: 1180px; margin: auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { text-decoration: none; color: var(--walnut); display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.25rem; letter-spacing: 0.3px; }
+    .brand-dot { width: 12px; height: 12px; background: var(--copper); border-radius: 2px; transform: rotate(45deg); display: inline-block; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .lang-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .lang-btn.active { background: var(--walnut); color: #fff; border-color: var(--walnut); }
+    .qr-btn { background: #f3ece2; color: var(--walnut); border: 1px solid #dfd3c3; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+
+    .hero { max-width: 1180px; margin: auto; padding: 40px 20px 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 24px; } }
+    .tag { display: inline-block; color: var(--copper-dark); font-size: 0.82rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; border-bottom: 2px solid var(--copper); padding-bottom: 3px; }
+    .hero h1 { font-size: 2.2rem; color: var(--walnut); line-height: 1.25; margin-bottom: 16px; font-weight: 900; }
+    @media (max-width: 600px) { .hero h1 { font-size: 1.75rem; } }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 26px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 8px; font-weight: 700; font-size: 0.92rem; text-decoration: none; cursor: pointer; border: none; transition: 0.2s; }
+    .btn-dark { background: var(--walnut); color: #fff; }
+    .btn-dark:hover { background: var(--copper-dark); }
+    .btn-light { background: var(--surface); color: var(--walnut); border: 1px solid var(--border); }
+    .btn-light:hover { border-color: var(--walnut); }
+
+    .hero-gallery { position: relative; }
+    .hero-gallery img { width: 100%; height: 340px; object-fit: cover; border-radius: 16px; box-shadow: 0 18px 40px rgba(44,36,30,0.12); display: block; }
+    .floating-note { position: absolute; bottom: -16px; inset-inline-start: 20px; background: var(--surface); border: 1px solid var(--border); padding: 12px 18px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); font-size: 0.85rem; font-weight: 700; color: var(--walnut); }
+
+    .section { max-width: 1180px; margin: auto; padding: 48px 20px; }
+    .sec-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .sec-header h2 { font-size: 1.7rem; color: var(--walnut); font-weight: 900; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .f-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .f-btn.active { background: var(--copper); color: #fff; border-color: var(--copper); }
+
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
+    .item-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .item-card img { width: 100%; height: 225px; object-fit: cover; background: #ede7df; }
+    .item-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .item-cat { font-size: 0.78rem; color: var(--copper-dark); font-weight: 800; text-transform: uppercase; margin-bottom: 4px; }
+    .item-body h3 { font-size: 1.18rem; color: var(--walnut); margin-bottom: 8px; font-weight: 800; }
+    .item-body p { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .item-btn { margin-top: auto; width: 100%; background: var(--walnut); color: #fff; }
+    .item-btn:hover { background: var(--copper-dark); }
+
+    .calc-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px; box-shadow: 0 12px 32px rgba(44,36,30,0.05); margin-top: 20px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 20px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--walnut); margin-bottom: 6px; }
+    .field select, .field input { width: 100%; padding: 11px 12px; border: 1px solid #d6cbbd; border-radius: 8px; font-size: 0.94rem; background: var(--bg); color: var(--text); }
+    .estimate-bar { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .est-price { font-size: 1.45rem; font-weight: 900; color: var(--walnut); }
+
+    .tools-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+    .tool-btn { background: var(--surface); border: 1px solid var(--border); color: var(--walnut); padding: 10px 18px; border-radius: 8px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .tool-btn:hover { border-color: var(--walnut); }
+
+    .wa-float { position: fixed; bottom: 20px; inset-inline-end: 20px; background: var(--whatsapp); color: #fff; padding: 12px 18px; border-radius: 50px; font-weight: 800; font-size: 0.9rem; text-decoration: none; box-shadow: 0 8px 20px rgba(22,163,74,0.35); z-index: 90; display: inline-flex; align-items: center; gap: 8px; }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(44,36,30,0.75); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .modal.open { display: flex; }
+    .modal-card { background: var(--surface); border-radius: 16px; max-width: 390px; width: 100%; padding: 28px; text-align: center; }
+    .qr-img { width: 200px; height: 200px; margin: 16px auto; border: 3px solid var(--walnut); border-radius: 10px; padding: 8px; }
+
+    footer { background: var(--walnut); color: #d6cbbd; text-align: center; padding: 32px 20px; font-size: 0.86rem; margin-top: 50px; }
+    footer a { color: #fff; text-decoration: none; font-weight: 700; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #qr-modal, #qr-modal * { visibility: visible; }
+      #qr-modal { position: absolute; inset: 0; background: #fff; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+
+<div class="demo-strip" id="demo-banner">
+  ✨ نموذج عرض تفاعلي (Démo Live) من تصميم وكالة TiqaPro Digital Agency — قابل للتخصيص الفوري باسم معرضكم
+</div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#top" class="brand">
+      <span class="brand-dot"></span>
+      <span id="brand-name">Atelier Design Souss (Démo)</span>
+    </a>
+    <div class="controls">
+      <button class="lang-btn active" onclick="setLang('ar', this)">العربية</button>
+      <button class="lang-btn" onclick="setLang('fr', this)">Français</button>
+      <button class="lang-btn" onclick="setLang('en', this)">English</button>
+      <button class="qr-btn" onclick="openQR()">QR Card</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="tag" id="hero-tag">أكادير • إنزكان • تصميم وتنفيذ حسب المقاس</span>
+    <h1 id="hero-title">تصميم الديكور الداخلي والأثاث الراقي بلمسة معمارية متقنة</h1>
+    <p id="hero-desc">نبتكر وننفذ الصالونات العصرية، المطابخ المجهزة، وغرف النوم بأجود أنواع الخشب والأقمشة، مع معاينة ميدانية وقياسات دقيقة في أكادير والنواحي.</p>
+    <div class="cta-row">
+      <a href="#catalog" class="btn btn-dark" id="cta-cat">تصفح التشكيلة والأعمال</a>
+      <a href="#estimator" class="btn btn-light" id="cta-est">احسب تقدير مشروعك</a>
+    </div>
+  </div>
+  <div class="hero-gallery">
+    <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Luxury Living Room Interior" />
+    <div class="floating-note" id="hero-note">📐 معاينة وقياسات دقيقة • تنفيذ متقن في الموعد</div>
+  </div>
+</section>
+
+<main class="section" id="catalog">
+  <div class="sec-header">
+    <div>
+      <h2 id="cat-title">تشكيلة الديكور والأثاث</h2>
+      <p id="cat-sub" style="color:var(--muted); font-size:0.92rem;">اختر التصميم المناسب لمساحتك واطلب معاينة أو عرض ثمن مباشر</p>
+    </div>
+    <div class="filters">
+      <button class="f-btn active" onclick="filterItems('all', this)">الكل (6)</button>
+      <button class="f-btn" onclick="filterItems('salon', this)">صالونات</button>
+      <button class="f-btn" onclick="filterItems('kitchen', this)">مطابخ</button>
+      <button class="f-btn" onclick="filterItems('bedroom', this)">غرف نوم</button>
+    </div>
+  </div>
+
+  <div class="catalog-grid">
+    <div class="item-card" data-cat="salon">
+      <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=700" alt="صالون عصري فاخر" loading="lazy" />
+      <div class="item-body">
+        <span class="item-cat">صالونات عصرية</span>
+        <h3>صالون مودرن بأقمشة فاخرة</h3>
+        <p>تصميم مريح بهيكل خشب صلب وأقمشة مقاومة للبقع، يُفصّل بدقة حسب أبعاد صالونك.</p>
+        <button class="btn item-btn" onclick="requestQuote('صالون مودرن بأقمشة فاخرة')">طلب معاينة / ثمن عبر واتساب</button>
+      </div>
+    </div>
+
+    <div class="item-card" data-cat="kitchen">
+      <img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=700" alt="مطبخ عصري مجهز" loading="lazy" />
+      <div class="item-body">
+        <span class="item-cat">مطابخ مجهزة</span>
+        <h3>مطبخ عصري بواجهات MDF عالي الجودة</h3>
+        <p>توزيع ذكي للمساحات مع إكسسوارات إغلاق هادئ (Soft-Close) وأسطح رخامية متينة.</p>
+        <button class="btn item-btn" onclick="requestQuote('مطبخ عصري مجهز حسب المقاس')">طلب معاينة / ثمن عبر واتساب</button>
+      </div>
+    </div>
+
+    <div class="item-card" data-cat="bedroom">
+      <img src="https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg?auto=compress&cs=tinysrgb&w=700" alt="غرفة نوم متكاملة" loading="lazy" />
+      <div class="item-body">
+        <span class="item-cat">غرف نوم</span>
+        <h3>جناح نوم متكامل وخزائن حائطية</h3>
+        <p>أسِرّة منجدة وخزائن منزلقة (Dressing) بتقسيم داخلي عملي وإضاءة LED مدمجة.</p>
+        <button class="btn item-btn" onclick="requestQuote('جناح نوم وخزائن Dressing')">طلب معاينة / ثمن عبر واتساب</button>
+      </div>
+    </div>
+
+    <div class="item-card" data-cat="salon">
+      <img src="https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=700" alt="ديكور حائطي وتلفاز" loading="lazy" />
+      <div class="item-body">
+        <span class="item-cat">ديكور داخلي</span>
+        <h3>وحدة تلفاز وتكسية خشبية جدارية</h3>
+        <p>دمج شرائح الخشب الدافئة مع الرخام والإضاءة المخفية لإبراز جمالية الجدار الرئيسي.</p>
+        <button class="btn item-btn" onclick="requestQuote('وحدة تلفاز وتكسية جدارية')">طلب معاينة / ثمن عبر واتساب</button>
+      </div>
+    </div>
+
+    <div class="item-card" data-cat="kitchen">
+      <img src="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=700" alt="مطبخ مفتوح مع جزيرة" loading="lazy" />
+      <div class="item-body">
+        <span class="item-cat">مطابخ مفتوحة</span>
+        <h3>مطبخ أمريكي بجزيرة وسطية</h3>
+        <p>تصميم مفتوح يجمع بين الأناقة والعملية مع مساحات تخزين مخفية وتجهيزات عصرية.</p>
+        <button class="btn item-btn" onclick="requestQuote('مطبخ أمريكي بجزيرة وسطية')">طلب معاينة / ثمن عبر واتساب</button>
+      </div>
+    </div>
+
+    <div class="item-card" data-cat="bedroom">
+      <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=700" alt="تأثيث شقق وفنادق" loading="lazy" />
+      <div class="item-body">
+        <span class="item-cat">تجهيز متكامل</span>
+        <h3>تأثيث الشقق والفيلات بالكامل</h3>
+        <p>حل متكامل من التصميم ثلاثي الأبعاد إلى التركيب النهائي بأسعار تنافسية وضمان الجودة.</p>
+        <button class="btn item-btn" onclick="requestQuote('تأثيث شقة أو فيلا بالكامل')">طلب معاينة / ثمن عبر واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-box" id="estimator">
+    <h3 id="est-title" style="font-size:1.35rem; color:var(--walnut); font-weight:900;">حاسبة تقدير ميزانية المشروع الأولية</h3>
+    <p id="est-sub" style="color:var(--muted); font-size:0.9rem;">اختر نوع المشروع والمساحة التقريبية للحصول على تقدير فوري وإرساله للمعاينة</p>
+
+    <div class="calc-grid">
+      <div class="field">
+        <label id="lbl-type">نوع المشروع</label>
+        <select id="sel-type" onchange="calcBudget()">
+          <option value="صالون عصري متكامل|1800">صالون عصري متكامل</option>
+          <option value="مطبخ مجهز حسب المقاس|2500">مطبخ مجهز حسب المقاس</option>
+          <option value="خزانة Dressing / غرفة نوم|1600">خزانة Dressing / غرفة نوم</option>
+          <option value="تكسية جدارية وديكور خشبي|1200">تكسية جدارية وديكور خشبي</option>
+        </select>
+      </div>
+      <div class="field">
+        <label id="lbl-area">المساحة / الطول التقريبي (متر)</label>
+        <input type="number" id="inp-area" value="6" min="2" max="100" oninput="calcBudget()" />
+      </div>
+      <div class="field">
+        <label id="lbl-finish">مستوى التشطيب والخامات</label>
+        <select id="sel-finish" onchange="calcBudget()">
+          <option value="1">تشطيب قياسي أنيق (Standard)</option>
+          <option value="1.25">تشطيب فاخر (Premium / Bois Massif)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label id="lbl-city">المدينة / الحي</label>
+        <input type="text" id="inp-city" value="أكادير" />
+      </div>
+    </div>
+
+    <div class="estimate-bar">
+      <div>
+        <span style="font-size:0.85rem; color:var(--muted); display:block;" id="lbl-res">التقدير الأولي للميزانية:</span>
+        <span class="est-price" id="est-display">10 800 DH</span>
+      </div>
+      <button onclick="sendEstimate()" class="btn btn-dark" style="background:var(--whatsapp);" id="btn-send-est">إرسال المقايسة وطلب معاينة عبر واتساب</button>
+    </div>
+  </div>
+
+  <div class="tools-row">
+    <button class="tool-btn" onclick="saveVCF()">📇 حفظ جهة الاتصال (.vcf)</button>
+    <button class="tool-btn" onclick="openQR()">🖨️ بطاقة QR للمعرض / PDF</button>
+    <button class="tool-btn" onclick="shareWhatsApp()">🎁 شارك النموذج مع صديق</button>
+  </div>
+</main>
+
+<a href="#" onclick="quickChat(); return false;" class="wa-float" id="wa-float">💬 استشارة عبر واتساب</a>
+
+<div class="modal" id="qr-modal">
+  <div class="modal-card">
+    <h3 id="qr-title" style="color:var(--walnut); font-weight:900;">Atelier Design Souss (Démo)</h3>
+    <p id="qr-city" style="color:var(--muted); font-size:0.88rem;">أكادير • إنزكان</p>
+    <img id="qr-code-img" class="qr-img" alt="QR Code" />
+    <p id="qr-phone" dir="ltr" style="font-weight:900; font-size:1.05rem; margin-bottom:16px; color:var(--walnut);">+212 600 044 893</p>
+    <div style="display:flex; gap:10px; justify-content:center;" class="no-print">
+      <button onclick="window.print()" class="btn btn-dark" style="background:var(--whatsapp);">طباعة / PDF</button>
+      <button onclick="closeQR()" class="btn btn-light">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>TiqaPro Digital Agency (المعقول ديجيتال)</strong></p>
+  <p>🌐 <a href="https://tiqapro.com" target="_blank">tiqapro.com</a> | 📩 <a href="mailto:contact@tiqapro.com">contact@tiqapro.com</a> | 📱 <a href="https://wa.me/212600044893" dir="ltr">+212 600 044 893</a></p>
+</footer>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const isCustom = params.has('nom');
+  const brandName = params.get('nom') || 'Atelier Design Souss (Démo)';
+  const brandCity = params.get('ville') || 'أكادير • إنزكان';
+  const brandWA = (params.get('wa') || '212600044893').replace(/[^0-9]/g, '');
+
+  if (isCustom) {
+    document.getElementById('demo-banner').style.display = 'none';
+  }
+
+  document.getElementById('brand-name').textContent = brandName;
+  document.getElementById('qr-title').textContent = brandName;
+  document.getElementById('qr-city').textContent = brandCity;
+  document.getElementById('qr-phone').textContent = '+' + brandWA;
+  document.title = `${brandName} | الديكور والأثاث (${brandCity})`;
+
+  document.getElementById('qr-code-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(window.location.href)}`;
+
+  if (params.get('card') === '1') {
+    window.addEventListener('DOMContentLoaded', openQR);
+  }
+
+  function openQR() { document.getElementById('qr-modal').classList.add('open'); }
+  function closeQR() { document.getElementById('qr-modal').classList.remove('open'); }
+
+  function filterItems(cat, btn) {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.item-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+    });
+  }
+
+  function requestQuote(itemName) {
+    const msg = `السلام عليكم ${brandName}، أعجبني تصميم (${itemName}) وأرغب في طلب معاينة أو عرض ثمن.`;
+    window.open(`https://wa.me/${brandWA}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function calcBudget() {
+    const [, rateStr] = document.getElementById('sel-type').value.split('|');
+    const rate = parseInt(rateStr, 10);
+    const area = Math.max(1, parseFloat(document.getElementById('inp-area').value) || 1);
+    const mult = parseFloat(document.getElementById('sel-finish').value);
+    const total = Math.round(rate * area * mult);
+    document.getElementById('est-display').textContent = total.toLocaleString('fr-FR') + ' DH';
+  }
+
+  function sendEstimate() {
+    const [proj] = document.getElementById('sel-type').value.split('|');
+    const area = document.getElementById('inp-area').value;
+    const city = document.getElementById('inp-city').value;
+    const total = document.getElementById('est-display').textContent;
+    const msg = `السلام عليكم ${brandName}، طلب معاينة وتقدير مشروع:\n🛋️ المشروع: ${proj}\n📐 القياس التقريبي: ${area} متر\n📍 المدينة: ${city}\n💵 التقدير الأولي: ${total}`;
+    window.open(`https://wa.me/${brandWA}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function quickChat() {
+    const msg = `السلام عليكم ${brandName}، أرغب في استشارة حول تصميم الأثاث والديكور.`;
+    window.open(`https://wa.me/${brandWA}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function saveVCF() {
+    const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${brandName}\nORG:${brandName}\nTEL;TYPE=CELL:+${brandWA}\nADR;TYPE=WORK:;;${brandCity};;;Morocco\nURL:${window.location.href}\nEND:VCARD`;
+    const blob = new Blob([vcard], { type: 'text/vcard' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${brandName.replace(/\s+/g, '_')}.vcf`;
+    a.click();
+  }
+
+  function shareWhatsApp() {
+    const text = `اكتشف هذا المعرض التفاعلي للديكور والأثاث (${brandName}):\n${window.location.href}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  const dict = {
+    ar: {
+      dir: 'rtl',
+      tag: `${brandCity} • تصميم وتنفيذ حسب المقاس`,
+      title: 'تصميم الديكور الداخلي والأثاث الراقي بلمسة معمارية متقنة',
+      desc: 'نبتكر وننفذ الصالونات العصرية، المطابخ المجهزة، وغرف النوم بأجود أنواع الخشب والأقمشة، مع معاينة ميدانية وقياسات دقيقة.',
+      ctaCat: 'تصفح التشكيلة والأعمال',
+      ctaEst: 'احسب تقدير مشروعك',
+      catTitle: 'تشكيلة الديكور والأثاث',
+      estTitle: 'حاسبة تقدير ميزانية المشروع الأولية',
+      btnSend: 'إرسال المقايسة وطلب معاينة عبر واتساب'
+    },
+    fr: {
+      dir: 'ltr',
+      tag: `${brandCity} • Design & Ameublement Sur Mesure`,
+      title: 'Architecture d’intérieur & mobilier sur mesure d’exception',
+      desc: 'Conception et réalisation de salons modernes, cuisines équipées et dressings avec matériaux nobles et prise de mesures à domicile.',
+      ctaCat: 'Découvrir nos créations',
+      ctaEst: 'Estimer mon projet',
+      catTitle: 'Catalogue Décoration & Mobilier',
+      estTitle: 'Simulateur de budget & demande de visite',
+      btnSend: 'Envoyer l’estimation sur WhatsApp'
+    },
+    en: {
+      dir: 'ltr',
+      tag: `${brandCity} • Bespoke Interior Design & Furniture`,
+      title: 'Refined Interior Architecture & Custom-Made Furniture',
+      desc: 'Design and craftsmanship of modern living rooms, fitted kitchens, and custom wardrobes with on-site measurements.',
+      ctaCat: 'Explore Collections',
+      ctaEst: 'Estimate Your Project',
+      catTitle: 'Interior & Furniture Catalog',
+      estTitle: 'Project Budget Estimator',
+      btnSend: 'Send Estimate via WhatsApp'
+    }
+  };
+
+  function setLang(lang, btn) {
+    const d = dict[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = d.dir;
+    document.getElementById('hero-tag').textContent = d.tag;
+    document.getElementById('hero-title').textContent = d.title;
+    document.getElementById('hero-desc').textContent = d.desc;
+    document.getElementById('cta-cat').textContent = d.ctaCat;
+    document.getElementById('cta-est').textContent = d.ctaEst;
+    document.getElementById('cat-title').textContent = d.catTitle;
+    document.getElementById('est-title').textContent = d.estTitle;
+    document.getElementById('btn-send-est').textContent = d.btnSend;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  calcBudget();
+</script>
+</body>
+</html>
